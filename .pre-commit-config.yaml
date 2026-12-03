@@ -80,9 +80,9 @@ repos:
         exclude: ^(CHANGES\.md|scripts/normalize_text\.py)$
       - id: tests
         always_run: true
-        entry: make check
+        entry: just check
         language: system
-        name: run `make check`
+        name: run `just check`
         pass_filenames: false
         stages:
           - pre-push

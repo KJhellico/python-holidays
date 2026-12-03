@@ -120,7 +120,7 @@ jobs:
         run: uv sync --frozen --no-dev --group tests --link-mode=copy --no-build --no-binary-package holidays
 
       - name: Run tests
-        run: make test
+        run: just test
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1

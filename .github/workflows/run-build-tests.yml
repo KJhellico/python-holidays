@@ -54,7 +54,7 @@ jobs:
         run: uv python install "$UV_PYTHON"
 
       - name: Install dependencies
-        run: uv sync --frozen --no-default-groups --no-install-project --group build --link-mode=copy --no-build
+        run: uv sync --frozen --no-default-groups --no-install-project --group build --group dev --link-mode=copy --no-build
 
       - name: Set pre-release version
         if: inputs.environment == 'pre-release'
@@ -66,7 +66,7 @@ jobs:
           echo "${version}.dev$(date -u +%Y%m%d%H%M%S)" > VERSION
 
       - name: Build distribution
-        run: make package
+        run: just package
 
       - name: Upload package artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -82,7 +82,7 @@ jobs:
 
       - name: Generate SBOM
         if: inputs.environment == 'release'
-        run: make sbom > "holidays-${VERSION}-sbom.json"
+        run: just sbom > "holidays-${VERSION}-sbom.json"
 
       - name: Upload SBOM
         if: inputs.environment == 'release'
@@ -188,4 +188,4 @@ jobs:
         run: uv sync --frozen --no-default-groups --no-install-project --group docs --link-mode=copy --no-build
 
       - name: Build docs
-        run: make doc
+        run: just doc
